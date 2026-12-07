@@ -1,8 +1,13 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Needed by app_check for update rules and store versions in release builds. -->
+    <!-- app_check permissions. Each one is needed only for the feature named; see README > Permissions. -->
+
+    <!-- Online checks: update rules, store versions, Google Play and AppGallery updates. -->
     <uses-permission android:name="android.permission.INTERNET"/>
+
+    <!-- listApps() of every app. Demo only: add it to your app only if it qualifies under the Play policy. -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"/>
     <application
-        android:label="app_check_example"
+        android:label="App Check"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
@@ -39,6 +44,13 @@
 
          In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
     <queries>
+        <!-- isInstalled / findApp / openApp on Android 11+: each package you check. -->
+        <package android:name="com.android.chrome"/>
+        <package android:name="com.whatsapp"/>
+        <package android:name="org.telegram.messenger"/>
+        <package android:name="com.android.vending"/>
+        <package android:name="com.huawei.appmarket"/>
+        <package android:name="ru.vk.store"/>
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>

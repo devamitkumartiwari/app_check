@@ -271,6 +271,15 @@ if (await AppCheck.instance.appGallery.isAvailable()) {
 
 Your app also needs the usual AppGallery Connect setup (`agconnect-services.json`).
 
+The HMS SDK adds `ACCESS_NETWORK_STATE`, `REQUEST_INSTALL_PACKAGES` and an AppGallery permission to
+your merged manifest. Google Play treats `REQUEST_INSTALL_PACKAGES` as sensitive, so if the same
+build also goes to Play, remove it there:
+
+```xml
+<!-- android/app/src/main/AndroidManifest.xml; add xmlns:tools="http://schemas.android.com/tools" to <manifest> -->
+<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" tools:node="remove"/>
+```
+
 Android ✅ (devices with HMS Core)
 
 ### Store versions
