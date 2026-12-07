@@ -8,11 +8,6 @@
 Keep your users on the latest version of your Flutter app. Tell them when a new version is out,
 require an update when an old version must stop working, and check which other apps are installed.
 
-- **One call** answers "should this app update?", from your own rules, Google Play, Huawei
-  AppGallery or the app stores.
-- **Ready-made prompts**: dialog, bottom sheet, full screen or banner.
-- **Nothing throws**, and a failed check never locks a user out.
-
 ## Install
 
 ```yaml
@@ -30,35 +25,32 @@ Package Manager.
 ## Permissions
 
 app_check declares no permissions. Add only those for the features you use; none prompts the user.
-
-| Feature | Android | iOS | macOS |
-|---|---|---|---|
-| Anything online: update checks, rules, store versions, Play / AppGallery updates | `INTERNET` | — | `network.client` |
-| `isInstalled`, `findApp`, `openApp` | `<queries>` (11+) | `LSApplicationQueriesSchemes` | — |
-| `listApps` of every app (optional) | `QUERY_ALL_PACKAGES` | | |
-| Rules on plain `http://` | — | ATS exception | ATS exception |
-
-Everything else (prompts, store pages, app info, install origin) needs nothing.
+Prompts, store pages, app info and install origin need nothing.
 
 ```xml
-<!-- Android: android/app/src/main/AndroidManifest.xml. Flutter adds INTERNET to debug builds only. -->
+<!-- Android: android/app/src/main/AndroidManifest.xml -->
+<!-- Any online check. Flutter adds this to debug builds only. -->
 <uses-permission android:name="android.permission.INTERNET"/>
+<!-- isInstalled / findApp / openApp on Android 11+: each package you check. -->
 <queries>
-  <package android:name="com.whatsapp"/> <!-- each package you check -->
+  <package android:name="com.whatsapp"/>
 </queries>
 
-<!-- iOS: ios/Runner/Info.plist. Each scheme you check, without "://", at most 50. -->
+<!-- iOS: ios/Runner/Info.plist -->
+<!-- isInstalled / openApp: each scheme you check, without "://", at most 50. -->
 <key>LSApplicationQueriesSchemes</key>
 <array><string>whatsapp</string></array>
 
 <!-- macOS: DebugProfile.entitlements and Release.entitlements -->
+<!-- Any online check. -->
 <key>com.apple.security.network.client</key><true/>
 ```
 
-Unlisted packages or schemes report as not installed. Add `QUERY_ALL_PACKAGES` only if your app
-qualifies under the
-[Play policy](https://support.google.com/googleplay/android-developer/answer/10158779). Huawei
-AppGallery also needs `app_check.huawei=true` in `android/gradle.properties`.
+Unlisted packages or schemes report as not installed. To list every app on Android, add
+`QUERY_ALL_PACKAGES`, only if your app qualifies under the
+[Play policy](https://support.google.com/googleplay/android-developer/answer/10158779). Rules on
+plain `http://` need an App Transport Security exception on iOS and macOS. Huawei AppGallery also
+needs `app_check.huawei=true` in `android/gradle.properties`.
 
 ## Quick start
 
@@ -461,33 +453,6 @@ setUp(() {
 ```
 
 `testing.dart` also provides `FakeStoreProvider` and `FakeClock`.
-
-## Example app
-
-[`example/`](example) has one screen per feature group and a sample
-[rules file](example/assets/update_rules.json).
-
-```sh
-cd example
-flutter run
-```
-
-## Good to know
-
-- **A failed check doesn't block anyone.** If every source fails (offline, store down), the app
-  keeps working.
-- **Except required updates.** Once a required update has been seen, it is remembered, so offline
-  launches stay blocked until the app is updated or an online check clears it. Turn this off with
-  `CheckOptions(rememberRequiredUpdates: false)`.
-- **Google Play's web pages don't show versions any more.** On Android, use update rules or Google
-  Play updates.
-- **Private.** No data is collected. URL query strings are removed from logs. Gradual rollout uses a
-  random id stored on the device. The package declares no permissions; see [Permissions](#permissions).
-
-## More
-
-- [CHANGELOG.md](CHANGELOG.md)
-- [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## License
 
