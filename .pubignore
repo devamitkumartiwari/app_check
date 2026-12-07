@@ -1,0 +1,68 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+DerivedData/
+
+# IntelliJ / VS Code
+*.iml
+*.ipr
+*.iws
+.idea/
+.vscode/
+
+# Flutter / Dart / pub
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+build/
+coverage/
+pubspec_overrides.yaml
+
+# A plugin's consumers resolve their own compatible versions, so lockfiles aren't committed.
+# CI resolves fresh on every run.
+/pubspec.lock
+/example/pubspec.lock
+
+# Android
+local.properties
+.gradle/
+.kotlin/
+
+# Flutter tool output inside the example app
+**/ios/Flutter/ephemeral/
+**/macos/Flutter/ephemeral/
+**/ios/.symlinks/
+**/linux/flutter/ephemeral/
+**/windows/flutter/ephemeral/
+
+# Secrets that must never be committed (e.g. when testing the Huawei add-on)
+**/agconnect-services.json
+*.jks
+*.keystore
+key.properties
+.env
+
+# ---- Not needed by package users (pub.dev only) ----
+# .pubignore replaces .gitignore for publishing, so the rules above are repeated here.
+/test/
+/dart_test.yaml
+/pigeon/
+/example/test/
+/example/macos/
+/example/windows/
+/example/linux/
+/example/web/
