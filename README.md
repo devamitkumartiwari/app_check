@@ -27,6 +27,79 @@ import 'package:app_check/app_check.dart';
 Needs **Flutter 3.50+**, **Android 7.0+** (minSdk 24), and **iOS 16+ / macOS 13+** with Swift
 Package Manager.
 
+## Permissions
+
+app_check declares **no permissions** itself, so your app ships only the ones it needs. Add a line
+below only if you use that feature. None of them shows a prompt to the user.
+
+| If you use… | Android | iOS | macOS |
+|---|---|---|---|
+| Update checks, prompts, rules, store versions | `INTERNET` | — | `network.client` |
+| Google Play updates | `INTERNET` | | |
+| Huawei AppGallery updates | `INTERNET` + Gradle flag | | |
+| Is it installed? / Open it | `<queries>` (Android 11+) | `LSApplicationQueriesSchemes` | — |
+| Open its store page | — | — | — |
+| List apps | `QUERY_ALL_PACKAGES` (optional) | | |
+| App info, install origin, previous version, remind later | — | — | — |
+| Update rules over plain `http://` | — | ATS exception | ATS exception |
+
+**Internet (Android).** Anything that talks to the network: update rules, store versions, Google
+Play and AppGallery updates. Flutter adds this permission to debug builds only, so without it your
+release build can't check and fails quietly (a failed check never blocks the user).
+
+```xml
+<!-- android/app/src/main/AndroidManifest.xml, inside <manifest> -->
+<uses-permission android:name="android.permission.INTERNET"/>
+```
+
+**Network client (macOS).** The same network features, in a sandboxed macOS app. Add to both
+`macos/Runner/DebugProfile.entitlements` and `macos/Runner/Release.entitlements`:
+
+```xml
+<key>com.apple.security.network.client</key>
+<true/>
+```
+
+**Package visibility (Android 11+).** For `isInstalled`, `areInstalled`, `findApp` and `openApp`.
+List every package you check; any package not listed is reported as not installed.
+
+```xml
+<!-- android/app/src/main/AndroidManifest.xml, inside <manifest> -->
+<queries>
+  <package android:name="com.whatsapp"/>
+  <package android:name="org.telegram.messenger"/>
+</queries>
+```
+
+**URL schemes (iOS).** For `isInstalled('whatsapp://')` and opening another app by its scheme. List
+each scheme without `://`, at most 50. Any scheme not listed is reported as not installed.
+
+```xml
+<!-- ios/Runner/Info.plist -->
+<key>LSApplicationQueriesSchemes</key>
+<array>
+  <string>whatsapp</string>
+  <string>tg</string>
+</array>
+```
+
+**All apps (Android, optional).** `listApps()` returns only the apps visible to yours: those in
+`<queries>`, plus a few system ones. To see every app, add `QUERY_ALL_PACKAGES`, but only if your
+app qualifies under the
+[Google Play policy](https://support.google.com/googleplay/android-developer/answer/10158779);
+otherwise Play rejects the release.
+
+```xml
+<uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"/>
+```
+
+**Huawei AppGallery.** This needs a build flag, not a permission: add `app_check.huawei=true` to
+`android/gradle.properties`. The Huawei SDK may merge permissions of its own into your app, so check
+your merged manifest before publishing.
+
+**Plain `http://` rules (iOS / macOS).** HTTPS needs nothing. A rules URL on plain HTTP needs an App
+Transport Security exception for that domain in `Info.plist`.
+
 ## Quick start
 
 **1. Wrap your app.** It checks on launch and when the app comes back to the foreground, then shows
@@ -392,13 +465,10 @@ await AppCheck.instance.googlePlay.simulate(const PlaySimulation(availableVersio
 
 ## Platform setup
 
-Most features need no setup. Some need a line in your app:
+Permissions are covered in [Permissions](#permissions). Apart from those:
 
 | Feature | What to add |
 |---|---|
-| Is it installed? (Android 11+) | each package under `<queries>` in `AndroidManifest.xml` |
-| List apps (Android) | `QUERY_ALL_PACKAGES`, only if your app qualifies under the Play policy |
-| Is it installed? (iOS) | each scheme under `LSApplicationQueriesSchemes` in `Info.plist` (at most 50) |
 | Huawei AppGallery | `app_check.huawei=true` in `android/gradle.properties` |
 | iOS / macOS | Swift Package Manager enabled (the default). CocoaPods is not supported. |
 
@@ -452,7 +522,7 @@ flutter run
 - **Google Play's web pages don't show versions any more.** On Android, use update rules or Google
   Play updates.
 - **Private.** No data is collected. URL query strings are removed from logs. Gradual rollout uses a
-  random id stored on the device. `QUERY_ALL_PACKAGES` is never requested.
+  random id stored on the device. The package declares no permissions; see [Permissions](#permissions).
 
 ## More
 
