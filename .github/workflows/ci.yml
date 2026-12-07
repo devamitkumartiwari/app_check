@@ -1,0 +1,111 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get && (cd example && flutter pub get)
+
+      - name: SPM only (no podspec or Podfile anywhere)
+        run: |
+          found=$(find . -name '*.podspec' -o -name Podfile | grep -v '/build/' || true)
+          if [ -n "$found" ]; then echo "CocoaPods files found:"; echo "$found"; exit 1; fi
+
+      - name: Pigeon output is up to date
+        run: |
+          dart run pigeon --input pigeon/messages.dart
+          git diff --exit-code -- '*.g.dart' '*.g.kt' '*.g.swift'
+
+      - name: Format (generated Pigeon files excluded; the Pigeon check covers them)
+        run: dart format --set-exit-if-changed $(git ls-files '*.dart' | grep -v '\.g\.dart$')
+      - run: flutter analyze
+      - name: Tests (app_check, with coverage)
+        run: flutter test --coverage
+      - name: Coverage gate (>= 75 %)
+        run: |
+          sudo apt-get install -y lcov >/dev/null
+          lcov --summary coverage/lcov.info --ignore-errors unused --remove coverage/lcov.info '*/generated/*' -o coverage/filtered.info
+          pct=$(lcov --summary coverage/filtered.info | grep -oP 'lines\.*: \K[0-9.]+')
+          echo "Line coverage: $pct %"
+          awk -v p="$pct" 'BEGIN { exit (p < 75) }'
+      - run: flutter test
+        working-directory: example
+
+      - name: pana (score >= 150)
+        run: |
+          dart pub global activate pana
+          dart pub global run pana --no-warning --exit-code-threshold 10 .
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - name: Build example APK (Huawei support off, the default)
+        working-directory: example
+        run: flutter build apk --debug
+      - name: Kotlin unit tests (core)
+        working-directory: example/android
+        run: ./gradlew :app_check:testDebugUnitTest
+      - name: minSdk 24 in merged manifest
+        working-directory: example
+        run: grep -q 'minSdkVersion="24"' build/app/intermediates/merged_manifest/debug/processDebugMainManifest/AndroidManifest.xml
+      - name: Build example APK (Huawei support on)
+        working-directory: example
+        run: |
+          echo "app_check.huawei=true" >> android/gradle.properties
+          flutter build apk --debug
+
+  apple:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - run: flutter config --enable-swift-package-manager
+      - name: Build iOS (SPM)
+        working-directory: example
+        run: flutter build ios --no-codesign --debug
+      - name: Build macOS (SPM)
+        working-directory: example
+        run: flutter build macos --debug
+      - name: XCTest (iOS RunnerTests)
+        working-directory: example/ios
+        run: |
+          xcodebuild test -workspace Runner.xcworkspace -scheme Runner -configuration Debug \
+            -destination 'platform=iOS Simulator,name=iPhone 16' CODE_SIGNING_ALLOWED=NO | tail -40
+
+  desktop-web:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, target: windows }
+          - { os: ubuntu-latest, target: linux }
+          - { os: ubuntu-latest, target: web }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - if: matrix.target == 'linux'
+        run: sudo apt-get update && sudo apt-get install -y ninja-build libgtk-3-dev
+      - working-directory: example
+        run: flutter build ${{ matrix.target }}

@@ -1,0 +1,59 @@
+name: app_check
+description: >-
+  Keep users on the latest version: update rules you host, Google Play and Huawei
+  AppGallery updates, store versions, ready-made prompts, and installed-app checks.
+version: 0.0.1
+homepage: https://github.com/devamitkumartiwari/app_check
+repository: https://github.com/devamitkumartiwari/app_check
+issue_tracker: https://github.com/devamitkumartiwari/app_check/issues
+
+topics:
+  - app-update
+  - version-check
+  - force-update
+  - app-store
+  - huawei
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_web_plugins:
+    sdk: flutter
+  cryptography: ^2.9.0
+  cupertino_ui: ^1.1.7
+  ffi: ^2.1.4
+  http: ^1.6.0
+  material_ui: ^1.12.0
+  meta: ^1.19.0
+  shared_preferences: ^2.5.6
+  web: ^1.1.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  pigeon: ^30.0.4
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.devamitkumartiwari.app_check
+        pluginClass: AppCheckPlugin
+      ios:
+        pluginClass: AppCheckPlugin
+        sharedDarwinSource: true
+      macos:
+        pluginClass: AppCheckPlugin
+        sharedDarwinSource: true
+      windows:
+        dartPluginClass: AppCheckDesktop
+      linux:
+        dartPluginClass: AppCheckDesktop
+      web:
+        pluginClass: AppCheckWeb
+        fileName: src/platform/web/app_check_web.dart

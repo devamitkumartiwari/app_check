@@ -1,0 +1,23 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - example/build/**
+    - lib/src/platform/generated/**
+    - android/**
+  language:
+    strict-casts: true
+    strict-raw-types: true
+    strict-inference: true
+
+linter:
+  rules:
+    cancel_subscriptions: true
+    close_sinks: true
+    unawaited_futures: true
+    prefer_final_locals: true
+    avoid_dynamic_calls: true
+
+formatter:
+  page_width: 120

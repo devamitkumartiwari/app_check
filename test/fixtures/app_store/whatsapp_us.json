@@ -1,0 +1,15 @@
+{
+ "resultCount": 1,
+ "results": [
+  {
+   "bundleId": "net.whatsapp.WhatsApp",
+   "trackId": 310633997,
+   "trackName": "WhatsApp",
+   "version": "26.47.74",
+   "trackViewUrl": "https://apps.apple.com/us/app/whatsapp/id310633997?uo=4",
+   "releaseNotes": "We update the app regularly to fix bugs, optimize performance and improve the experience. Thanks for using WhatsApp!",
+   "minimumOsVersion": "15.5",
+   "currentVersionReleaseDate": "2026-12-03T16:46:58Z"
+  }
+ ]
+}

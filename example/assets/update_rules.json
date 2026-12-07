@@ -1,0 +1,27 @@
+{
+  "rules_version": 1,
+  "platforms": {
+    "android": {
+      "latest_version": "9.9.9",
+      "rollout_percent": 100,
+      "release_notes": {
+        "en": "• Faster checks\n• New update banner",
+        "ar": "• فحص أسرع\n• شريط تحديث جديد"
+      },
+      "remind_every_hours": 24
+    },
+    "android:huawei": {
+      "latest_version": "9.9.9",
+      "store": "appGallery"
+    },
+    "ios": {
+      "store_id": "310633997",
+      "latest_version": "9.9.9",
+      "minimum_os": "16.0"
+    },
+    "macos": { "latest_version": "9.9.9" },
+    "web": { "latest_version": "9.9.9", "store_url": "https://github.com/devamitkumartiwari/app_check" },
+    "windows": { "latest_version": "9.9.9", "store_url": "https://github.com/devamitkumartiwari/app_check/releases" },
+    "linux": { "latest_version": "9.9.9", "store_url": "https://github.com/devamitkumartiwari/app_check/releases" }
+  }
+}
