@@ -9,22 +9,14 @@ import 'dart:typed_data' show Float64List, Int32List, Int64List;
 import 'package:flutter/services.dart';
 import 'package:meta/meta.dart' show immutable, protected, visibleForTesting;
 
-Object? _extractReplyValueOrThrow(
-    List<Object?>? replyList,
-    String channelName, {
-    required bool isNullValid,
-}) {
+Object? _extractReplyValueOrThrow(List<Object?>? replyList, String channelName, {required bool isNullValid}) {
   if (replyList == null) {
     throw PlatformException(
       code: 'channel-error',
       message: 'Unable to establish connection on channel: "$channelName".',
     );
   } else if (replyList.length > 1) {
-    throw PlatformException(
-      code: replyList[0]! as String,
-      message: replyList[1] as String?,
-      details: replyList[2],
-    );
+    throw PlatformException(code: replyList[0]! as String, message: replyList[1] as String?, details: replyList[2]);
   } else if (!isNullValid && (replyList.isNotEmpty && replyList[0] == null)) {
     throw PlatformException(
       code: 'null-error',
@@ -45,9 +37,7 @@ bool _deepEquals(Object? a, Object? b) {
     return a == b;
   }
   if (a is List && b is List) {
-    return a.length == b.length &&
-        a.indexed
-            .every(((int, dynamic) item) => _deepEquals(item.$2, b[item.$1]));
+    return a.length == b.length && a.indexed.every(((int, dynamic) item) => _deepEquals(item.$2, b[item.$1]));
   }
   if (a is Map && b is Map) {
     if (a.length != b.length) {
@@ -96,12 +86,7 @@ int _deepHash(Object? value) {
   return value.hashCode;
 }
 
-
-enum PlayFlowResultMsg {
-  accepted,
-  declined,
-  failed;
-}
+enum PlayFlowResultMsg { accepted, declined, failed }
 
 /// The running app.
 class AppInfoMsg {
@@ -134,19 +119,12 @@ class AppInfoMsg {
   int? updatedAtMs;
 
   List<Object?> _toList() {
-    return <Object?>[
-      appId,
-      appName,
-      version,
-      buildNumber,
-      osVersion,
-      installedAtMs,
-      updatedAtMs,
-    ];
+    return <Object?>[appId, appName, version, buildNumber, osVersion, installedAtMs, updatedAtMs];
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static AppInfoMsg decode(Object result) {
     result as List<Object?>;
@@ -170,7 +148,13 @@ class AppInfoMsg {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(appId, other.appId) && _deepEquals(appName, other.appName) && _deepEquals(version, other.version) && _deepEquals(buildNumber, other.buildNumber) && _deepEquals(osVersion, other.osVersion) && _deepEquals(installedAtMs, other.installedAtMs) && _deepEquals(updatedAtMs, other.updatedAtMs);
+    return _deepEquals(appId, other.appId) &&
+        _deepEquals(appName, other.appName) &&
+        _deepEquals(version, other.version) &&
+        _deepEquals(buildNumber, other.buildNumber) &&
+        _deepEquals(osVersion, other.osVersion) &&
+        _deepEquals(installedAtMs, other.installedAtMs) &&
+        _deepEquals(updatedAtMs, other.updatedAtMs);
   }
 
   @override
@@ -185,11 +169,7 @@ class AppInfoMsg {
 
 /// Where the running app was installed from.
 class InstallOriginMsg {
-  InstallOriginMsg({
-    this.installerPackage,
-    this.initiatingPackage,
-    this.appleEnvironment,
-  });
+  InstallOriginMsg({this.installerPackage, this.initiatingPackage, this.appleEnvironment});
 
   /// Android installer package (e.g. com.android.vending). Null when unknown.
   String? installerPackage;
@@ -201,15 +181,12 @@ class InstallOriginMsg {
   String? appleEnvironment;
 
   List<Object?> _toList() {
-    return <Object?>[
-      installerPackage,
-      initiatingPackage,
-      appleEnvironment,
-    ];
+    return <Object?>[installerPackage, initiatingPackage, appleEnvironment];
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static InstallOriginMsg decode(Object result) {
     result as List<Object?>;
@@ -229,7 +206,9 @@ class InstallOriginMsg {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(installerPackage, other.installerPackage) && _deepEquals(initiatingPackage, other.initiatingPackage) && _deepEquals(appleEnvironment, other.appleEnvironment);
+    return _deepEquals(installerPackage, other.installerPackage) &&
+        _deepEquals(initiatingPackage, other.initiatingPackage) &&
+        _deepEquals(appleEnvironment, other.appleEnvironment);
   }
 
   @override
@@ -297,7 +276,8 @@ class DeviceAppMsg {
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static DeviceAppMsg decode(Object result) {
     result as List<Object?>;
@@ -325,7 +305,17 @@ class DeviceAppMsg {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(id, other.id) && _deepEquals(name, other.name) && _deepEquals(versionName, other.versionName) && _deepEquals(versionCode, other.versionCode) && _deepEquals(isSystemApp, other.isSystemApp) && _deepEquals(isEnabled, other.isEnabled) && _deepEquals(icon, other.icon) && _deepEquals(installerPackage, other.installerPackage) && _deepEquals(installedAtMs, other.installedAtMs) && _deepEquals(updatedAtMs, other.updatedAtMs) && _deepEquals(targetSdk, other.targetSdk);
+    return _deepEquals(id, other.id) &&
+        _deepEquals(name, other.name) &&
+        _deepEquals(versionName, other.versionName) &&
+        _deepEquals(versionCode, other.versionCode) &&
+        _deepEquals(isSystemApp, other.isSystemApp) &&
+        _deepEquals(isEnabled, other.isEnabled) &&
+        _deepEquals(icon, other.icon) &&
+        _deepEquals(installerPackage, other.installerPackage) &&
+        _deepEquals(installedAtMs, other.installedAtMs) &&
+        _deepEquals(updatedAtMs, other.updatedAtMs) &&
+        _deepEquals(targetSdk, other.targetSdk);
   }
 
   @override
@@ -399,7 +389,8 @@ class PlayUpdateMsg {
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static PlayUpdateMsg decode(Object result) {
     result as List<Object?>;
@@ -428,7 +419,18 @@ class PlayUpdateMsg {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(availability, other.availability) && _deepEquals(canUpdateNow, other.canUpdateNow) && _deepEquals(updateNowBlockers, other.updateNowBlockers) && _deepEquals(canDownloadInBackground, other.canDownloadInBackground) && _deepEquals(backgroundDownloadBlockers, other.backgroundDownloadBlockers) && _deepEquals(availableVersionCode, other.availableVersionCode) && _deepEquals(downloadStage, other.downloadStage) && _deepEquals(packageName, other.packageName) && _deepEquals(daysSinceRelease, other.daysSinceRelease) && _deepEquals(priority, other.priority) && _deepEquals(bytesDownloaded, other.bytesDownloaded) && _deepEquals(totalBytes, other.totalBytes);
+    return _deepEquals(availability, other.availability) &&
+        _deepEquals(canUpdateNow, other.canUpdateNow) &&
+        _deepEquals(updateNowBlockers, other.updateNowBlockers) &&
+        _deepEquals(canDownloadInBackground, other.canDownloadInBackground) &&
+        _deepEquals(backgroundDownloadBlockers, other.backgroundDownloadBlockers) &&
+        _deepEquals(availableVersionCode, other.availableVersionCode) &&
+        _deepEquals(downloadStage, other.downloadStage) &&
+        _deepEquals(packageName, other.packageName) &&
+        _deepEquals(daysSinceRelease, other.daysSinceRelease) &&
+        _deepEquals(priority, other.priority) &&
+        _deepEquals(bytesDownloaded, other.bytesDownloaded) &&
+        _deepEquals(totalBytes, other.totalBytes);
   }
 
   @override
@@ -459,16 +461,12 @@ class PlayDownloadMsg {
   int errorCode;
 
   List<Object?> _toList() {
-    return <Object?>[
-      stage,
-      bytesDownloaded,
-      totalBytes,
-      errorCode,
-    ];
+    return <Object?>[stage, bytesDownloaded, totalBytes, errorCode];
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static PlayDownloadMsg decode(Object result) {
     result as List<Object?>;
@@ -489,7 +487,10 @@ class PlayDownloadMsg {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(stage, other.stage) && _deepEquals(bytesDownloaded, other.bytesDownloaded) && _deepEquals(totalBytes, other.totalBytes) && _deepEquals(errorCode, other.errorCode);
+    return _deepEquals(stage, other.stage) &&
+        _deepEquals(bytesDownloaded, other.bytesDownloaded) &&
+        _deepEquals(totalBytes, other.totalBytes) &&
+        _deepEquals(errorCode, other.errorCode);
   }
 
   @override
@@ -525,17 +526,12 @@ class PlaySimulationMsg {
   bool downloadFails;
 
   List<Object?> _toList() {
-    return <Object?>[
-      availableVersionCode,
-      priority,
-      daysSinceRelease,
-      userDeclines,
-      downloadFails,
-    ];
+    return <Object?>[availableVersionCode, priority, daysSinceRelease, userDeclines, downloadFails];
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static PlaySimulationMsg decode(Object result) {
     result as List<Object?>;
@@ -557,7 +553,11 @@ class PlaySimulationMsg {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(availableVersionCode, other.availableVersionCode) && _deepEquals(priority, other.priority) && _deepEquals(daysSinceRelease, other.daysSinceRelease) && _deepEquals(userDeclines, other.userDeclines) && _deepEquals(downloadFails, other.downloadFails);
+    return _deepEquals(availableVersionCode, other.availableVersionCode) &&
+        _deepEquals(priority, other.priority) &&
+        _deepEquals(daysSinceRelease, other.daysSinceRelease) &&
+        _deepEquals(userDeclines, other.userDeclines) &&
+        _deepEquals(downloadFails, other.downloadFails);
   }
 
   @override
@@ -596,18 +596,12 @@ class AppGalleryUpdateMsg {
   String? failReason;
 
   List<Object?> _toList() {
-    return <Object?>[
-      status,
-      versionName,
-      versionCode,
-      releaseNotes,
-      isRequired,
-      failReason,
-    ];
+    return <Object?>[status, versionName, versionCode, releaseNotes, isRequired, failReason];
   }
 
   Object encode() {
-    return _toList();  }
+    return _toList();
+  }
 
   static AppGalleryUpdateMsg decode(Object result) {
     result as List<Object?>;
@@ -630,7 +624,12 @@ class AppGalleryUpdateMsg {
     if (identical(this, other)) {
       return true;
     }
-    return _deepEquals(status, other.status) && _deepEquals(versionName, other.versionName) && _deepEquals(versionCode, other.versionCode) && _deepEquals(releaseNotes, other.releaseNotes) && _deepEquals(isRequired, other.isRequired) && _deepEquals(failReason, other.failReason);
+    return _deepEquals(status, other.status) &&
+        _deepEquals(versionName, other.versionName) &&
+        _deepEquals(versionCode, other.versionCode) &&
+        _deepEquals(releaseNotes, other.releaseNotes) &&
+        _deepEquals(isRequired, other.isRequired) &&
+        _deepEquals(failReason, other.failReason);
   }
 
   @override
@@ -643,7 +642,6 @@ class AppGalleryUpdateMsg {
   }
 }
 
-
 class _PigeonCodec extends StandardMessageCodec {
   const _PigeonCodec();
   @override
@@ -651,28 +649,28 @@ class _PigeonCodec extends StandardMessageCodec {
     if (value is int) {
       buffer.putUint8(4);
       buffer.putInt64(value);
-    }    else if (value is PlayFlowResultMsg) {
+    } else if (value is PlayFlowResultMsg) {
       buffer.putUint8(129);
       writeValue(buffer, value.index);
-    }    else if (value is AppInfoMsg) {
+    } else if (value is AppInfoMsg) {
       buffer.putUint8(130);
       writeValue(buffer, value.encode());
-    }    else if (value is InstallOriginMsg) {
+    } else if (value is InstallOriginMsg) {
       buffer.putUint8(131);
       writeValue(buffer, value.encode());
-    }    else if (value is DeviceAppMsg) {
+    } else if (value is DeviceAppMsg) {
       buffer.putUint8(132);
       writeValue(buffer, value.encode());
-    }    else if (value is PlayUpdateMsg) {
+    } else if (value is PlayUpdateMsg) {
       buffer.putUint8(133);
       writeValue(buffer, value.encode());
-    }    else if (value is PlayDownloadMsg) {
+    } else if (value is PlayDownloadMsg) {
       buffer.putUint8(134);
       writeValue(buffer, value.encode());
-    }    else if (value is PlaySimulationMsg) {
+    } else if (value is PlaySimulationMsg) {
       buffer.putUint8(135);
       writeValue(buffer, value.encode());
-    }    else if (value is AppGalleryUpdateMsg) {
+    } else if (value is AppGalleryUpdateMsg) {
       buffer.putUint8(136);
       writeValue(buffer, value.encode());
     } else {
@@ -712,21 +710,18 @@ class AppCheckHostApi {
   /// Constructor for [AppCheckHostApi]. The [binaryMessenger] named argument is
   /// available for dependency injection. If it is left null, the default
   /// BinaryMessenger will be used which routes to the host platform.
-  AppCheckHostApi({
-      BinaryMessenger? binaryMessenger, 
-      String messageChannelSuffix = '', 
-      })
-      : pigeonVar_binaryMessenger = binaryMessenger,
-        pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
+  AppCheckHostApi({BinaryMessenger? binaryMessenger, String messageChannelSuffix = ''})
+    : pigeonVar_binaryMessenger = binaryMessenger,
+      pigeonVar_messageChannelSuffix = messageChannelSuffix.isNotEmpty ? '.$messageChannelSuffix' : '';
 
   final BinaryMessenger? pigeonVar_binaryMessenger;
   static const MessageCodec<Object?> pigeonChannelCodec = _PigeonCodec();
 
   final String pigeonVar_messageChannelSuffix;
 
-
   Future<AppInfoMsg> readAppInfo() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.app_check.AppCheckHostApi.readAppInfo$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.appcheck_kit.AppCheckHostApi.readAppInfo$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -735,16 +730,16 @@ class AppCheckHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as AppInfoMsg;
   }
 
   Future<InstallOriginMsg> readInstallOrigin() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.app_check.AppCheckHostApi.readInstallOrigin$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.appcheck_kit.AppCheckHostApi.readInstallOrigin$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -753,18 +748,18 @@ class AppCheckHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as InstallOriginMsg;
   }
 
   /// Android: [id] is a package name. Apple: [id] is a URL scheme such as `fb://`.
   /// Returns null when the app is not installed / the scheme cannot be opened.
   Future<DeviceAppMsg?> findApp(String id) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.app_check.AppCheckHostApi.findApp$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.appcheck_kit.AppCheckHostApi.findApp$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -773,17 +768,17 @@ class AppCheckHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[id]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: true,
+    );
     return pigeonVar_replyValue as DeviceAppMsg?;
   }
 
   /// Android only.
   Future<List<DeviceAppMsg>> listApps(bool withIcons, bool includeSystemApps) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.app_check.AppCheckHostApi.listApps$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.appcheck_kit.AppCheckHostApi.listApps$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -792,17 +787,17 @@ class AppCheckHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[withIcons, includeSystemApps]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return (pigeonVar_replyValue! as List<Object?>).cast<DeviceAppMsg>();
   }
 
   /// Opens an app by package name (Android) or URL scheme (Apple).
   Future<bool> openApp(String id) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.app_check.AppCheckHostApi.openApp$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.appcheck_kit.AppCheckHostApi.openApp$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -811,17 +806,17 @@ class AppCheckHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[id]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as bool;
   }
 
   /// Opens any URL (store deep links, web pages).
   Future<bool> openUrl(String url) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.app_check.AppCheckHostApi.openUrl$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.appcheck_kit.AppCheckHostApi.openUrl$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -830,17 +825,17 @@ class AppCheckHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[url]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as bool;
   }
 
   /// Apple only: the schemes listed under LSApplicationQueriesSchemes.
   Future<List<String>> declaredUrlSchemes() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.app_check.AppCheckHostApi.declaredUrlSchemes$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.appcheck_kit.AppCheckHostApi.declaredUrlSchemes$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -849,16 +844,16 @@ class AppCheckHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return (pigeonVar_replyValue! as List<Object?>).cast<String>();
   }
 
   Future<PlayUpdateMsg> playCheckForUpdate() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.app_check.AppCheckHostApi.playCheckForUpdate$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.appcheck_kit.AppCheckHostApi.playCheckForUpdate$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -867,16 +862,16 @@ class AppCheckHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as PlayUpdateMsg;
   }
 
   Future<PlayFlowResultMsg> playUpdateNow() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.app_check.AppCheckHostApi.playUpdateNow$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.appcheck_kit.AppCheckHostApi.playUpdateNow$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -885,16 +880,16 @@ class AppCheckHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as PlayFlowResultMsg;
   }
 
   Future<PlayFlowResultMsg> playDownloadInBackground() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.app_check.AppCheckHostApi.playDownloadInBackground$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.appcheck_kit.AppCheckHostApi.playDownloadInBackground$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -903,16 +898,16 @@ class AppCheckHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as PlayFlowResultMsg;
   }
 
   Future<void> playInstallDownloaded() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.app_check.AppCheckHostApi.playInstallDownloaded$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.appcheck_kit.AppCheckHostApi.playInstallDownloaded$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -920,17 +915,13 @@ class AppCheckHostApi {
     );
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+    _extractReplyValueOrThrow(pigeonVar_replyList, pigeonVar_channelName, isNullValid: true);
   }
 
   /// Debug only: switches to Play's test manager (null restores the real one).
   Future<void> playSimulate(PlaySimulationMsg? simulation) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.app_check.AppCheckHostApi.playSimulate$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.appcheck_kit.AppCheckHostApi.playSimulate$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -938,17 +929,13 @@ class AppCheckHostApi {
     );
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[simulation]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
+    _extractReplyValueOrThrow(pigeonVar_replyList, pigeonVar_channelName, isNullValid: true);
   }
 
   /// False unless Huawei support is switched on and HMS Core is usable.
   Future<bool> appGalleryIsAvailable() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.app_check.AppCheckHostApi.appGalleryIsAvailable$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.appcheck_kit.AppCheckHostApi.appGalleryIsAvailable$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -957,16 +944,16 @@ class AppCheckHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as bool;
   }
 
   Future<AppGalleryUpdateMsg> appGalleryCheckForUpdate() async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.app_check.AppCheckHostApi.appGalleryCheckForUpdate$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.appcheck_kit.AppCheckHostApi.appGalleryCheckForUpdate$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -975,18 +962,18 @@ class AppCheckHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as AppGalleryUpdateMsg;
   }
 
   /// Shows AppGallery's own update dialog for the release found by the last check.
   /// Returns false when there is nothing to show.
   Future<bool> appGalleryShowUpdateDialog(bool requireUpdate) async {
-    final pigeonVar_channelName = 'dev.flutter.pigeon.app_check.AppCheckHostApi.appGalleryShowUpdateDialog$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName =
+        'dev.flutter.pigeon.appcheck_kit.AppCheckHostApi.appGalleryShowUpdateDialog$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -995,11 +982,10 @@ class AppCheckHostApi {
     final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(<Object?>[requireUpdate]);
     final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: false,
-    )
-    ;
+      pigeonVar_replyList,
+      pigeonVar_channelName,
+      isNullValid: false,
+    );
     return pigeonVar_replyValue! as bool;
   }
 }
@@ -1010,14 +996,15 @@ class AppCheckHostApi {
 /// not be called multiple times for the same `instanceName`. To deliver
 /// events to multiple listeners, call this method once and listen to the
 /// returned broadcast stream multiple times instead.
-Stream<PlayDownloadMsg> playDownloads( {String instanceName = ''}) {
+Stream<PlayDownloadMsg> playDownloads({String instanceName = ''}) {
   if (instanceName.isNotEmpty) {
     instanceName = '.$instanceName';
   }
-  final EventChannel playDownloadsChannel =
-      EventChannel('dev.flutter.pigeon.app_check.AppCheckEventApi.playDownloads$instanceName', pigeonMethodCodec);
+  final EventChannel playDownloadsChannel = EventChannel(
+    'dev.flutter.pigeon.appcheck_kit.AppCheckEventApi.playDownloads$instanceName',
+    pigeonMethodCodec,
+  );
   return playDownloadsChannel.receiveBroadcastStream().map((dynamic event) {
     return event as PlayDownloadMsg;
   });
 }
-    

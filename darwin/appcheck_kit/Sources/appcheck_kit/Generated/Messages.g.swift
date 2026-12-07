@@ -778,7 +778,7 @@ class AppCheckHostApiSetup {
   /// Sets up an instance of `AppCheckHostApi` to handle messages through the `binaryMessenger`.
   static func setUp(binaryMessenger: FlutterBinaryMessenger, api: AppCheckHostApi?, messageChannelSuffix: String = "") {
     let channelSuffix = messageChannelSuffix.count > 0 ? ".\(messageChannelSuffix)" : ""
-    let readAppInfoChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.app_check.AppCheckHostApi.readAppInfo\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    let readAppInfoChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.appcheck_kit.AppCheckHostApi.readAppInfo\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
     if let api = api {
       readAppInfoChannel.setMessageHandler { _, reply in
         do {
@@ -791,7 +791,7 @@ class AppCheckHostApiSetup {
     } else {
       readAppInfoChannel.setMessageHandler(nil)
     }
-    let readInstallOriginChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.app_check.AppCheckHostApi.readInstallOrigin\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    let readInstallOriginChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.appcheck_kit.AppCheckHostApi.readInstallOrigin\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
     if let api = api {
       readInstallOriginChannel.setMessageHandler { _, reply in
         do {
@@ -806,7 +806,7 @@ class AppCheckHostApiSetup {
     }
     /// Android: [id] is a package name. Apple: [id] is a URL scheme such as `fb://`.
     /// Returns null when the app is not installed / the scheme cannot be opened.
-    let findAppChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.app_check.AppCheckHostApi.findApp\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    let findAppChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.appcheck_kit.AppCheckHostApi.findApp\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
     if let api = api {
       findAppChannel.setMessageHandler { message, reply in
         let args = message as! [Any?]
@@ -822,7 +822,7 @@ class AppCheckHostApiSetup {
       findAppChannel.setMessageHandler(nil)
     }
     /// Android only.
-    let listAppsChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.app_check.AppCheckHostApi.listApps\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    let listAppsChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.appcheck_kit.AppCheckHostApi.listApps\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
     if let api = api {
       listAppsChannel.setMessageHandler { message, reply in
         let args = message as! [Any?]
@@ -841,7 +841,7 @@ class AppCheckHostApiSetup {
       listAppsChannel.setMessageHandler(nil)
     }
     /// Opens an app by package name (Android) or URL scheme (Apple).
-    let openAppChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.app_check.AppCheckHostApi.openApp\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    let openAppChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.appcheck_kit.AppCheckHostApi.openApp\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
     if let api = api {
       openAppChannel.setMessageHandler { message, reply in
         let args = message as! [Any?]
@@ -859,7 +859,7 @@ class AppCheckHostApiSetup {
       openAppChannel.setMessageHandler(nil)
     }
     /// Opens any URL (store deep links, web pages).
-    let openUrlChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.app_check.AppCheckHostApi.openUrl\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    let openUrlChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.appcheck_kit.AppCheckHostApi.openUrl\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
     if let api = api {
       openUrlChannel.setMessageHandler { message, reply in
         let args = message as! [Any?]
@@ -877,7 +877,7 @@ class AppCheckHostApiSetup {
       openUrlChannel.setMessageHandler(nil)
     }
     /// Apple only: the schemes listed under LSApplicationQueriesSchemes.
-    let declaredUrlSchemesChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.app_check.AppCheckHostApi.declaredUrlSchemes\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    let declaredUrlSchemesChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.appcheck_kit.AppCheckHostApi.declaredUrlSchemes\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
     if let api = api {
       declaredUrlSchemesChannel.setMessageHandler { _, reply in
         do {
@@ -890,7 +890,7 @@ class AppCheckHostApiSetup {
     } else {
       declaredUrlSchemesChannel.setMessageHandler(nil)
     }
-    let playCheckForUpdateChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.app_check.AppCheckHostApi.playCheckForUpdate\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    let playCheckForUpdateChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.appcheck_kit.AppCheckHostApi.playCheckForUpdate\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
     if let api = api {
       playCheckForUpdateChannel.setMessageHandler { _, reply in
         Task { @MainActor in
@@ -905,7 +905,7 @@ class AppCheckHostApiSetup {
     } else {
       playCheckForUpdateChannel.setMessageHandler(nil)
     }
-    let playUpdateNowChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.app_check.AppCheckHostApi.playUpdateNow\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    let playUpdateNowChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.appcheck_kit.AppCheckHostApi.playUpdateNow\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
     if let api = api {
       playUpdateNowChannel.setMessageHandler { _, reply in
         Task { @MainActor in
@@ -920,7 +920,7 @@ class AppCheckHostApiSetup {
     } else {
       playUpdateNowChannel.setMessageHandler(nil)
     }
-    let playDownloadInBackgroundChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.app_check.AppCheckHostApi.playDownloadInBackground\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    let playDownloadInBackgroundChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.appcheck_kit.AppCheckHostApi.playDownloadInBackground\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
     if let api = api {
       playDownloadInBackgroundChannel.setMessageHandler { _, reply in
         Task { @MainActor in
@@ -935,7 +935,7 @@ class AppCheckHostApiSetup {
     } else {
       playDownloadInBackgroundChannel.setMessageHandler(nil)
     }
-    let playInstallDownloadedChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.app_check.AppCheckHostApi.playInstallDownloaded\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    let playInstallDownloadedChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.appcheck_kit.AppCheckHostApi.playInstallDownloaded\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
     if let api = api {
       playInstallDownloadedChannel.setMessageHandler { _, reply in
         Task { @MainActor in
@@ -951,7 +951,7 @@ class AppCheckHostApiSetup {
       playInstallDownloadedChannel.setMessageHandler(nil)
     }
     /// Debug only: switches to Play's test manager (null restores the real one).
-    let playSimulateChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.app_check.AppCheckHostApi.playSimulate\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    let playSimulateChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.appcheck_kit.AppCheckHostApi.playSimulate\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
     if let api = api {
       playSimulateChannel.setMessageHandler { message, reply in
         let args = message as! [Any?]
@@ -967,7 +967,7 @@ class AppCheckHostApiSetup {
       playSimulateChannel.setMessageHandler(nil)
     }
     /// False unless Huawei support is switched on and HMS Core is usable.
-    let appGalleryIsAvailableChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.app_check.AppCheckHostApi.appGalleryIsAvailable\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    let appGalleryIsAvailableChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.appcheck_kit.AppCheckHostApi.appGalleryIsAvailable\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
     if let api = api {
       appGalleryIsAvailableChannel.setMessageHandler { _, reply in
         do {
@@ -980,7 +980,7 @@ class AppCheckHostApiSetup {
     } else {
       appGalleryIsAvailableChannel.setMessageHandler(nil)
     }
-    let appGalleryCheckForUpdateChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.app_check.AppCheckHostApi.appGalleryCheckForUpdate\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    let appGalleryCheckForUpdateChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.appcheck_kit.AppCheckHostApi.appGalleryCheckForUpdate\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
     if let api = api {
       appGalleryCheckForUpdateChannel.setMessageHandler { _, reply in
         Task { @MainActor in
@@ -997,7 +997,7 @@ class AppCheckHostApiSetup {
     }
     /// Shows AppGallery's own update dialog for the release found by the last check.
     /// Returns false when there is nothing to show.
-    let appGalleryShowUpdateDialogChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.app_check.AppCheckHostApi.appGalleryShowUpdateDialog\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    let appGalleryShowUpdateDialogChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.appcheck_kit.AppCheckHostApi.appGalleryShowUpdateDialog\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
     if let api = api {
       appGalleryShowUpdateDialogChannel.setMessageHandler { message, reply in
         let args = message as! [Any?]
@@ -1071,7 +1071,7 @@ class PlayDownloadsEventChannel {
   private let channel: FlutterEventChannel
 
   init(messenger: FlutterBinaryMessenger, instanceName: String = "") {
-    var channelName = "dev.flutter.pigeon.app_check.AppCheckEventApi.playDownloads"
+    var channelName = "dev.flutter.pigeon.appcheck_kit.AppCheckEventApi.playDownloads"
     if !instanceName.isEmpty {
       channelName += ".\(instanceName)"
     }

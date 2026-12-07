@@ -5,7 +5,7 @@
 import FlutterMacOS
 import Foundation
 
-import app_check
+import appcheck_kit
 import shared_preferences_foundation
 
 func RegisterGeneratedPlugins(registry: FlutterPluginRegistry) {

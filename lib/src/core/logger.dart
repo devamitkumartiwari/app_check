@@ -2,7 +2,7 @@ import 'dart:developer' as developer;
 
 enum AppCheckLogLevel { debug, info, warning, error }
 
-/// One log line emitted by app_check. Messages never contain query strings or personal data.
+/// One log line emitted by appcheck_kit. Messages never contain query strings or personal data.
 final class AppCheckLogRecord {
   const AppCheckLogRecord(this.level, this.message, {this.error, this.stackTrace});
 
@@ -12,7 +12,7 @@ final class AppCheckLogRecord {
   final StackTrace? stackTrace;
 
   @override
-  String toString() => '[app_check] ${level.name}: $message${error == null ? '' : ' ($error)'}';
+  String toString() => '[appcheck_kit] ${level.name}: $message${error == null ? '' : ' ($error)'}';
 }
 
 typedef AppCheckLogSink = void Function(AppCheckLogRecord record);
@@ -39,7 +39,13 @@ final class AppCheckLogger {
     if (s != null) {
       s(record);
     } else if (enabled) {
-      developer.log(message, name: 'app_check', level: 500 + level.index * 200, error: error, stackTrace: stackTrace);
+      developer.log(
+        message,
+        name: 'appcheck_kit',
+        level: 500 + level.index * 200,
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
   }
 

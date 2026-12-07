@@ -30,7 +30,7 @@ import 'features/store_lookup/store_provider.dart';
 import 'features/store_lookup/store_type.dart';
 import 'features/store_lookup/store_urls.dart';
 import 'features/store_lookup/stores_api.dart';
-import 'platform/app_check_platform.dart';
+import 'platform/appcheck_kit_platform.dart';
 import 'platform/platform_guard.dart';
 
 /// How [AppCheck.installUpdate] installs an update when Google Play can do it in-app.
@@ -50,7 +50,7 @@ enum InstallMethod {
   storePage,
 }
 
-/// Everything app_check does, from one place.
+/// Everything appcheck_kit does, from one place.
 ///
 /// ```dart
 /// final status = await AppCheck.instance.checkForUpdate(

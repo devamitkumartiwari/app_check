@@ -1,5 +1,5 @@
-/// Test doubles for app_check. Import from your tests:
-/// `import 'package:app_check/testing.dart';`
+/// Test doubles for appcheck_kit. Import from your tests:
+/// `import 'package:appcheck_kit/testing.dart';`
 library;
 
 import 'dart:async';
@@ -14,7 +14,7 @@ import 'src/features/device_apps/device_app.dart';
 import 'src/features/google_play/google_play_models.dart';
 import 'src/features/store_lookup/store_provider.dart';
 import 'src/features/store_lookup/store_type.dart';
-import 'src/platform/app_check_platform.dart';
+import 'src/platform/appcheck_kit_platform.dart';
 
 export 'src/core/kv_store.dart' show InMemoryKeyValueStore;
 

@@ -15,8 +15,8 @@ flutter test
   `dart run pigeon --input pigeon/messages.dart`, and commit the generated files.
 - **Changing a store provider?** Add a recorded page or response under `test/fixtures/`, then run the
   live canary: `flutter test -t live --run-skipped test/live`.
-- **Android native code:** run `./gradlew :app_check:testDebugUnitTest` from `example/android`.
-- **Huawei code** (`android/src/huawei`) only compiles with `app_check.huawei=true` in
+- **Android native code:** run `./gradlew :appcheck_kit:testDebugUnitTest` from `example/android`.
+- **Huawei code** (`android/src/huawei`) only compiles with `appcheck_kit.huawei=true` in
   `example/android/gradle.properties`. Build the example both ways, and keep the stub in
   `android/src/nohuawei` in step with it.
 - **iOS / macOS native code:** run the `RunnerTests` target of the example app on a Mac.

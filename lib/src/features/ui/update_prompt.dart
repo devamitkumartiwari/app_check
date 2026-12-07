@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../app_check.dart';
+import '../../appcheck_kit.dart';
 import '../../core/events.dart';
 import '../update_check/update_status.dart';
 import '../google_play/google_play_models.dart';
@@ -301,18 +301,18 @@ class _MaterialDialog extends StatelessWidget {
       actions: [
         if (actions.ignore != null)
           TextButton(
-            key: const Key('app_check.ignore'),
+            key: const Key('appcheck_kit.ignore'),
             onPressed: actions.ignore,
             child: Text(options.ignoreLabel ?? s.ignoreVersion, style: t.buttonTextStyle),
           ),
         if (actions.later != null)
           TextButton(
-            key: const Key('app_check.later'),
+            key: const Key('appcheck_kit.later'),
             onPressed: actions.later,
             child: Text(options.laterLabel ?? s.later, style: t.buttonTextStyle),
           ),
         FilledButton(
-          key: const Key('app_check.update'),
+          key: const Key('appcheck_kit.update'),
           style: t.primaryColor == null
               ? null
               : FilledButton.styleFrom(backgroundColor: t.primaryColor, foregroundColor: t.onPrimaryColor),
@@ -347,18 +347,18 @@ class _CupertinoPrompt extends StatelessWidget {
       actions: [
         if (actions.ignore != null)
           CupertinoDialogAction(
-            key: const Key('app_check.ignore'),
+            key: const Key('appcheck_kit.ignore'),
             onPressed: actions.ignore,
             child: Text(options.ignoreLabel ?? s.ignoreVersion),
           ),
         if (actions.later != null)
           CupertinoDialogAction(
-            key: const Key('app_check.later'),
+            key: const Key('appcheck_kit.later'),
             onPressed: actions.later,
             child: Text(options.laterLabel ?? s.later),
           ),
         CupertinoDialogAction(
-          key: const Key('app_check.update'),
+          key: const Key('appcheck_kit.update'),
           isDefaultAction: true,
           onPressed: actions.update,
           child: Text(_updateLabel(context, status, options)),
@@ -403,7 +403,7 @@ class _SheetBody extends StatelessWidget {
             _ReleaseNotes(status: status, options: options),
             const SizedBox(height: 20),
             FilledButton(
-              key: const Key('app_check.update'),
+              key: const Key('appcheck_kit.update'),
               style: t.primaryColor == null
                   ? null
                   : FilledButton.styleFrom(backgroundColor: t.primaryColor, foregroundColor: t.onPrimaryColor),
@@ -412,13 +412,13 @@ class _SheetBody extends StatelessWidget {
             ),
             if (actions.later != null)
               TextButton(
-                key: const Key('app_check.later'),
+                key: const Key('appcheck_kit.later'),
                 onPressed: actions.later,
                 child: Text(options.laterLabel ?? s.later),
               ),
             if (actions.ignore != null)
               TextButton(
-                key: const Key('app_check.ignore'),
+                key: const Key('appcheck_kit.ignore'),
                 onPressed: actions.ignore,
                 child: Text(options.ignoreLabel ?? s.ignoreVersion),
               ),
@@ -471,7 +471,7 @@ class UpdateScreen extends StatelessWidget {
                   _ReleaseNotes(status: status, options: options),
                   const SizedBox(height: 32),
                   FilledButton(
-                    key: const Key('app_check.update'),
+                    key: const Key('appcheck_kit.update'),
                     style: t.primaryColor == null
                         ? null
                         : FilledButton.styleFrom(backgroundColor: t.primaryColor, foregroundColor: t.onPrimaryColor),
@@ -480,13 +480,13 @@ class UpdateScreen extends StatelessWidget {
                   ),
                   if (actions.later != null)
                     TextButton(
-                      key: const Key('app_check.later'),
+                      key: const Key('appcheck_kit.later'),
                       onPressed: actions.later,
                       child: Text(options.laterLabel ?? s.later),
                     ),
                   if (actions.ignore != null)
                     TextButton(
-                      key: const Key('app_check.ignore'),
+                      key: const Key('appcheck_kit.ignore'),
                       onPressed: actions.ignore,
                       child: Text(options.ignoreLabel ?? s.ignoreVersion),
                     ),
@@ -571,7 +571,7 @@ class UpdateBanner extends StatelessWidget {
                 ),
               ),
               TextButton(
-                key: const Key('app_check.update'),
+                key: const Key('appcheck_kit.update'),
                 onPressed: actions.update,
                 child: Text(
                   options.updateLabel ?? s.update,
@@ -579,7 +579,7 @@ class UpdateBanner extends StatelessWidget {
                 ),
               ),
               IconButton(
-                key: const Key('app_check.later'),
+                key: const Key('appcheck_kit.later'),
                 tooltip: s.close,
                 onPressed: actions.later,
                 icon: Icon(Icons.close, color: foreground),
@@ -653,7 +653,7 @@ class _DownloadProgressBannerState extends State<DownloadProgressBanner> {
             children: [
               Expanded(child: Text(s.readyToInstall)),
               TextButton(
-                key: const Key('app_check.restart'),
+                key: const Key('appcheck_kit.restart'),
                 onPressed: () => unawaited(_ac.installDownloadedUpdate()),
                 child: Text(s.restart),
               ),

@@ -1,7 +1,7 @@
 @Tags(['live'])
 library;
 
-import 'package:app_check/app_check.dart';
+import 'package:appcheck_kit/appcheck_kit.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 

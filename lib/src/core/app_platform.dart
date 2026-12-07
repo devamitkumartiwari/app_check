@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-/// Platforms app_check knows about. Also the keys of the `platforms` map in update rules.
+/// Platforms appcheck_kit knows about. Also the keys of the `platforms` map in update rules.
 enum AppPlatform {
   android,
   ios,

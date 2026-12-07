@@ -1,7 +1,7 @@
-# app_check
+# appcheck_kit
 
-[![pub package](https://img.shields.io/pub/v/app_check.svg)](https://pub.dev/packages/app_check)
-[![pub points](https://img.shields.io/pub/points/app_check)](https://pub.dev/packages/app_check/score)
+[![pub package](https://img.shields.io/pub/v/appcheck_kit.svg)](https://pub.dev/packages/appcheck_kit)
+[![pub points](https://img.shields.io/pub/points/appcheck_kit)](https://pub.dev/packages/appcheck_kit/score)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![platform](https://img.shields.io/badge/platform-android%20%7C%20ios%20%7C%20macos%20%7C%20web%20%7C%20windows%20%7C%20linux-lightgrey.svg)](#platform-support)
 
@@ -12,11 +12,11 @@ require an update when an old version must stop working, and check which other a
 
 ```yaml
 dependencies:
-  app_check: ^0.0.1
+  appcheck_kit: ^0.0.1
 ```
 
 ```dart
-import 'package:app_check/app_check.dart';
+import 'package:appcheck_kit/appcheck_kit.dart';
 ```
 
 Needs **Flutter 3.50+**, **Android 7.0+** (minSdk 24), and **iOS 16+ / macOS 13+** with Swift
@@ -24,7 +24,7 @@ Package Manager.
 
 ## Permissions
 
-app_check declares no permissions. Add only those for the features you use; none prompts the user.
+appcheck_kit declares no permissions. Add only those for the features you use; none prompts the user.
 Prompts, store pages, app info and install origin need nothing.
 
 ```xml
@@ -50,7 +50,7 @@ Unlisted packages or schemes report as not installed. To list every app on Andro
 `QUERY_ALL_PACKAGES`, only if your app qualifies under the
 [Play policy](https://support.google.com/googleplay/android-developer/answer/10158779). Rules on
 plain `http://` need an App Transport Security exception on iOS and macOS. Huawei AppGallery also
-needs `app_check.huawei=true` in `android/gradle.properties`.
+needs `appcheck_kit.huawei=true` in `android/gradle.properties`.
 
 ## Quick start
 
@@ -256,7 +256,7 @@ default**, so apps that don't ship on AppGallery never bundle the HMS SDK. Turn 
 in `android/gradle.properties`:
 
 ```properties
-app_check.huawei=true
+appcheck_kit.huawei=true
 ```
 
 Then `checkForUpdate()` uses AppGallery for apps installed from AppGallery, and `installUpdate()`
@@ -430,7 +430,7 @@ Permissions are covered in [Permissions](#permissions). Apart from those:
 
 | Feature | What to add |
 |---|---|
-| Huawei AppGallery | `app_check.huawei=true` in `android/gradle.properties` |
+| Huawei AppGallery | `appcheck_kit.huawei=true` in `android/gradle.properties` |
 | iOS / macOS | Swift Package Manager enabled (the default). CocoaPods is not supported. |
 
 ### Platform support
@@ -450,8 +450,8 @@ Permissions are covered in [Permissions](#permissions). Apart from those:
 Swap in fakes in your widget and unit tests:
 
 ```dart
-import 'package:app_check/app_check.dart';
-import 'package:app_check/testing.dart';
+import 'package:appcheck_kit/appcheck_kit.dart';
+import 'package:appcheck_kit/testing.dart';
 
 setUp(() {
   AppCheck.instance = AppCheck(

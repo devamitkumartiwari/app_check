@@ -5,7 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:web/web.dart' as web;
 
 import '../../features/app_info/app_info.dart';
-import '../app_check_platform.dart';
+import '../appcheck_kit_platform.dart';
 
 /// Web implementation: version from the `version.json` Flutter emits next to
 /// `index.html`, URLs opened with `window.open`.

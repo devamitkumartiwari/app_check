@@ -1,1 +1,1 @@
-rootProject.name = "app_check"
+rootProject.name = "appcheck_kit"

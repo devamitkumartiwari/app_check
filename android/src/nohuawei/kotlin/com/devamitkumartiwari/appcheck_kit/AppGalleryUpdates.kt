@@ -1,12 +1,12 @@
-package com.devamitkumartiwari.app_check
+package com.devamitkumartiwari.appcheck_kit
 
 import android.app.Activity
 import android.content.Context
-import com.devamitkumartiwari.app_check.generated.AppGalleryUpdateMsg
+import com.devamitkumartiwari.appcheck_kit.generated.AppGalleryUpdateMsg
 
 /**
  * Used when Huawei support is off (the default). Switch it on with
- * `app_check.huawei=true` in the app's `android/gradle.properties`.
+ * `appcheck_kit.huawei=true` in the app's `android/gradle.properties`.
  */
 @Suppress("UNUSED_PARAMETER")
 internal class AppGalleryUpdates(context: Context) {
@@ -20,6 +20,6 @@ internal class AppGalleryUpdates(context: Context) {
 
     private fun off() = NativeErrors.error(
         NativeErrors.NOT_FROM_STORE,
-        "Huawei support is off. Add app_check.huawei=true to android/gradle.properties",
+        "Huawei support is off. Add appcheck_kit.huawei=true to android/gradle.properties",
     )
 }

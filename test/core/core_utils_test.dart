@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import 'package:app_check/app_check.dart';
-import 'package:app_check/src/core/single_flight.dart';
-import 'package:app_check/src/core/ttl_cache.dart';
-import 'package:app_check/testing.dart';
+import 'package:appcheck_kit/appcheck_kit.dart';
+import 'package:appcheck_kit/src/core/single_flight.dart';
+import 'package:appcheck_kit/src/core/ttl_cache.dart';
+import 'package:appcheck_kit/testing.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 

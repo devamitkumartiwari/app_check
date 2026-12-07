@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- app_check permissions. Each one is needed only for the feature named; see README > Permissions. -->
+    <!-- appcheck_kit permissions. Each one is needed only for the feature named; see README > Permissions. -->
 
     <!-- Online checks: update rules, store versions, Google Play and AppGallery updates. -->
     <uses-permission android:name="android.permission.INTERNET"/>

@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
-import '../../app_check.dart';
+import '../../appcheck_kit.dart';
 import '../update_check/update_status.dart';
 import '../update_check/check_options.dart';
 import '../update_check/update_source.dart';

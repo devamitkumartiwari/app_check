@@ -1,5 +1,5 @@
 import '../../features/app_info/app_info.dart';
-import '../app_check_platform.dart';
+import '../appcheck_kit_platform.dart';
 import 'desktop_io_stub.dart' if (dart.library.io) 'desktop_io.dart' as io;
 
 /// Pure-Dart implementation for Windows and Linux (no C++ plugin code).

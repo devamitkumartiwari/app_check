@@ -1,13 +1,13 @@
-package com.devamitkumartiwari.app_check
+package com.devamitkumartiwari.appcheck_kit
 
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import com.devamitkumartiwari.app_check.generated.PlaySimulationMsg
-import com.devamitkumartiwari.app_check.generated.PlayDownloadMsg
-import com.devamitkumartiwari.app_check.generated.PigeonEventSink
-import com.devamitkumartiwari.app_check.generated.PlayUpdateMsg
-import com.devamitkumartiwari.app_check.generated.PlayFlowResultMsg
+import com.devamitkumartiwari.appcheck_kit.generated.PlaySimulationMsg
+import com.devamitkumartiwari.appcheck_kit.generated.PlayDownloadMsg
+import com.devamitkumartiwari.appcheck_kit.generated.PigeonEventSink
+import com.devamitkumartiwari.appcheck_kit.generated.PlayUpdateMsg
+import com.devamitkumartiwari.appcheck_kit.generated.PlayFlowResultMsg
 import com.google.android.gms.tasks.Task
 import com.google.android.play.core.appupdate.AppUpdateInfo
 import com.google.android.play.core.appupdate.AppUpdateManager

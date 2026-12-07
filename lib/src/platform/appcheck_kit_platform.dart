@@ -6,9 +6,9 @@ import '../features/install_source/install_source.dart';
 import '../features/device_apps/device_app.dart';
 import '../features/app_gallery/app_gallery_models.dart';
 import '../features/google_play/google_play_models.dart';
-import 'pigeon_app_check_platform.dart';
+import 'pigeon_appcheck_kit_platform.dart';
 
-/// Platform boundary of app_check. Android and Apple use [PigeonAppCheckPlatform];
+/// Platform boundary of appcheck_kit. Android and Apple use [PigeonAppCheckPlatform];
 /// Windows, Linux and Web register pure-Dart implementations.
 ///
 /// Implementations may throw; the public API converts every exception into an
@@ -50,7 +50,7 @@ abstract base class AppCheckPlatform {
 
   Stream<PlayDownload> playDownloads() => const Stream.empty();
 
-  /// False unless Huawei support is on (Android, `app_check.huawei=true`) and HMS Core works.
+  /// False unless Huawei support is on (Android, `appcheck_kit.huawei=true`) and HMS Core works.
   Future<bool> appGalleryIsAvailable() async => false;
 
   Future<AppGalleryUpdate> appGalleryCheckForUpdate() => _unsupported('appGalleryCheckForUpdate');

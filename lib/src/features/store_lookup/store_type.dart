@@ -1,7 +1,7 @@
 import '../../core/app_platform.dart';
 import '../install_source/install_source.dart';
 
-/// App stores app_check can look up and/or open.
+/// App stores appcheck_kit can look up and/or open.
 enum StoreType {
   googlePlay,
   appStore,

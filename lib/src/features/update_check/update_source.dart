@@ -36,7 +36,7 @@ sealed class UpdateSource {
   /// Google Play's own update check (Android, Play installs).
   const factory UpdateSource.googlePlay() = GooglePlaySource;
 
-  /// Huawei AppGallery's own update check (Android, needs `app_check.huawei=true`).
+  /// Huawei AppGallery's own update check (Android, needs `appcheck_kit.huawei=true`).
   const factory UpdateSource.appGallery() = AppGallerySource;
 
   /// Your own check function.

@@ -14,7 +14,7 @@ First release.
   Optional Ed25519 signing; HTTPS required.
 * **Google Play:** in-app updates with progress, priority rules, resume after interruption and
   `simulate()` for debug builds.
-* **Huawei AppGallery:** updates through HMS Core, off unless `app_check.huawei=true`.
+* **Huawei AppGallery:** updates through HMS Core, off unless `appcheck_kit.huawei=true`.
 * **Store versions:** App Store, Mac App Store, RuStore, AppGallery, ApkPure (experimental), plus
   your own with `addStore()`.
 * **Prompts:** dialog, sheet, full screen or banner; `UpdateWatcher`; remind later / ignore for
@@ -22,4 +22,4 @@ First release.
 * **This app:** `appInfo()`, `installOrigin()` (Android stores, sideload, App Store, TestFlight) and `previousVersionAfterUpdate()`.
 * **Device apps:** `isInstalled`, `areInstalled`, `findApp`, `openApp`, `openOrShowInStore` and
   `listApps`. No permissions declared; add only what you use.
-* **Tools:** `events` stream, `previewUpdate()` and fakes in `package:app_check/testing.dart`.
+* **Tools:** `events` stream, `previewUpdate()` and fakes in `package:appcheck_kit/testing.dart`.

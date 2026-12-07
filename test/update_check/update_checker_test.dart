@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:app_check/app_check.dart';
-import 'package:app_check/testing.dart';
+import 'package:appcheck_kit/appcheck_kit.dart';
+import 'package:appcheck_kit/testing.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;

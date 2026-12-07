@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../../core/result.dart';
-import '../../platform/app_check_platform.dart';
+import '../../platform/appcheck_kit_platform.dart';
 import '../../platform/platform_guard.dart';
 import 'google_play_models.dart';
 

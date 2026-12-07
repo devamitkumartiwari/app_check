@@ -1,12 +1,12 @@
 import '../../../core/result.dart';
-import '../../../platform/app_check_platform.dart';
+import '../../../platform/appcheck_kit_platform.dart';
 import '../../../platform/platform_guard.dart';
 import '../../app_gallery/app_gallery_api.dart';
 import '../store_provider.dart';
 import '../store_type.dart';
 import '../store_urls.dart';
 
-/// AppGallery version lookup through HMS Core (needs `app_check.huawei=true`).
+/// AppGallery version lookup through HMS Core (needs `appcheck_kit.huawei=true`).
 ///
 /// HMS only answers for the running app, so another app id returns an
 /// [InvalidArgumentFailure].

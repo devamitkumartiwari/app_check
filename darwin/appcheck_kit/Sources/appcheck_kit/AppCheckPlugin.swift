@@ -8,7 +8,7 @@ import Foundation
   import FlutterMacOS
 #endif
 
-/// app_check entry point for iOS 16+ and macOS 13+.
+/// appcheck_kit entry point for iOS 16+ and macOS 13+.
 ///
 /// Google Play updates and app listing are Android concepts: those
 /// methods throw `UNSUPPORTED`, which Dart maps to `PlatformUnsupportedFailure`.

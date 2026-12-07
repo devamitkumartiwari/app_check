@@ -20,8 +20,8 @@
       "minimum_os": "16.0"
     },
     "macos": { "latest_version": "9.9.9" },
-    "web": { "latest_version": "9.9.9", "store_url": "https://github.com/devamitkumartiwari/app_check" },
-    "windows": { "latest_version": "9.9.9", "store_url": "https://github.com/devamitkumartiwari/app_check/releases" },
-    "linux": { "latest_version": "9.9.9", "store_url": "https://github.com/devamitkumartiwari/app_check/releases" }
+    "web": { "latest_version": "9.9.9", "store_url": "https://github.com/devamitkumartiwari/appcheck_kit" },
+    "windows": { "latest_version": "9.9.9", "store_url": "https://github.com/devamitkumartiwari/appcheck_kit/releases" },
+    "linux": { "latest_version": "9.9.9", "store_url": "https://github.com/devamitkumartiwari/appcheck_kit/releases" }
   }
 }

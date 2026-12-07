@@ -1,4 +1,4 @@
-// Native contract for app_check (Android + iOS/macOS only).
+// Native contract for appcheck_kit (Android + iOS/macOS only).
 // Windows, Linux and Web are implemented in pure Dart and do not use this file.
 //
 // After editing, regenerate with:
@@ -8,11 +8,11 @@ import 'package:pigeon/pigeon.dart';
 
 @ConfigurePigeon(
   PigeonOptions(
-    dartPackageName: 'app_check',
+    dartPackageName: 'appcheck_kit',
     dartOut: 'lib/src/platform/generated/messages.g.dart',
-    kotlinOut: 'android/src/main/kotlin/com/devamitkumartiwari/app_check/generated/Messages.g.kt',
-    kotlinOptions: KotlinOptions(package: 'com.devamitkumartiwari.app_check.generated'),
-    swiftOut: 'darwin/app_check/Sources/app_check/Generated/Messages.g.swift',
+    kotlinOut: 'android/src/main/kotlin/com/devamitkumartiwari/appcheck_kit/generated/Messages.g.kt',
+    kotlinOptions: KotlinOptions(package: 'com.devamitkumartiwari.appcheck_kit.generated'),
+    swiftOut: 'darwin/appcheck_kit/Sources/appcheck_kit/Generated/Messages.g.swift',
   ),
 )
 // ---------------------------------------------------------------------------
@@ -152,7 +152,7 @@ class PlaySimulationMsg {
 }
 
 // ---------------------------------------------------------------------------
-// Huawei AppGallery updates (Android only, needs `app_check.huawei=true`)
+// Huawei AppGallery updates (Android only, needs `appcheck_kit.huawei=true`)
 // ---------------------------------------------------------------------------
 
 /// What AppGallery (through HMS Core) says about the running app.

@@ -1,5 +1,5 @@
-import 'package:app_check/app_check.dart';
-import 'package:app_check/testing.dart';
+import 'package:appcheck_kit/appcheck_kit.dart';
+import 'package:appcheck_kit/testing.dart';
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoLocalizations, DefaultCupertinoLocalizations;
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -86,8 +86,8 @@ void main() {
       expect(find.text('Update available'), findsOneWidget);
       expect(find.textContaining('2.0.0'), findsOneWidget);
       expect(find.text('Faster startup'), findsOneWidget);
-      expect(find.byKey(const Key('app_check.ignore')), findsOneWidget);
-      await tester.tap(find.byKey(const Key('app_check.later')));
+      expect(find.byKey(const Key('appcheck_kit.ignore')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('appcheck_kit.later')));
       await tester.pumpAndSettle();
       expect(find.byType(AlertDialog), findsNothing);
       expect(await appCheck.isWaitingToRemind(), isTrue);
@@ -98,14 +98,14 @@ void main() {
 
     testWidgets('ignore remembers the target version', (tester) async {
       await open(tester, soft, options: const PromptOptions(allowIgnoreVersion: true));
-      await tester.tap(find.byKey(const Key('app_check.ignore')));
+      await tester.tap(find.byKey(const Key('appcheck_kit.ignore')));
       await tester.pumpAndSettle();
       expect(await appCheck.isVersionIgnored('2.0.0'), isTrue);
     });
 
     testWidgets('update opens the store (deep link first) and closes an optional prompt', (tester) async {
       await open(tester, soft);
-      await tester.tap(find.byKey(const Key('app_check.update')));
+      await tester.tap(find.byKey(const Key('appcheck_kit.update')));
       await tester.pumpAndSettle();
       expect(platform.openedUrls.first, 'market://details?id=com.example.app');
       expect(find.byType(AlertDialog), findsNothing);
@@ -115,8 +115,8 @@ void main() {
     testWidgets('required: no Later/Ignore, back and barrier do not dismiss, stays after Update', (tester) async {
       await open(tester, required, options: const PromptOptions(allowIgnoreVersion: true));
       expect(find.text('Update required'), findsOneWidget);
-      expect(find.byKey(const Key('app_check.later')), findsNothing);
-      expect(find.byKey(const Key('app_check.ignore')), findsNothing);
+      expect(find.byKey(const Key('appcheck_kit.later')), findsNothing);
+      expect(find.byKey(const Key('appcheck_kit.ignore')), findsNothing);
 
       await tester.tapAt(const Offset(5, 5)); // barrier
       await tester.pumpAndSettle();
@@ -127,7 +127,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(AlertDialog), findsOneWidget);
 
-      await tester.tap(find.byKey(const Key('app_check.update')));
+      await tester.tap(find.byKey(const Key('appcheck_kit.update')));
       await tester.pumpAndSettle();
       expect(find.byType(AlertDialog), findsOneWidget);
       expect(platform.openedUrls, isNotEmpty);
@@ -136,7 +136,7 @@ void main() {
     testWidgets('custom onUpdate replaces the default action', (tester) async {
       var called = 0;
       await open(tester, soft, options: PromptOptions(onUpdate: () => called++));
-      await tester.tap(find.byKey(const Key('app_check.update')));
+      await tester.tap(find.byKey(const Key('appcheck_kit.update')));
       await tester.pumpAndSettle();
       expect(called, 1);
       expect(platform.openedUrls, isEmpty);
@@ -148,7 +148,7 @@ void main() {
         await open(tester, soft, options: const PromptOptions(adaptive: true));
         expect(find.byType(AlertDialog), findsNothing);
         expect(find.text('Update available'), findsOneWidget);
-        await tester.tap(find.byKey(const Key('app_check.later')));
+        await tester.tap(find.byKey(const Key('appcheck_kit.later')));
         await tester.pumpAndSettle();
       } finally {
         debugDefaultTargetPlatformOverride = null;
@@ -205,7 +205,7 @@ void main() {
     testWidgets('full screen: optional has Later, required has no back', (tester) async {
       await open(tester, soft, style: PromptStyle.fullScreen);
       expect(find.byType(UpdateScreen), findsOneWidget);
-      await tester.tap(find.byKey(const Key('app_check.later')));
+      await tester.tap(find.byKey(const Key('appcheck_kit.later')));
       await tester.pumpAndSettle();
       expect(find.byType(UpdateScreen), findsNothing);
 
@@ -226,7 +226,7 @@ void main() {
         options: const PromptOptions(remindLaterDuration: Duration(hours: 1)),
       );
       expect(find.byType(UpdateBanner), findsOneWidget);
-      await tester.tap(find.byKey(const Key('app_check.later')));
+      await tester.tap(find.byKey(const Key('appcheck_kit.later')));
       await tester.pumpAndSettle();
       expect(find.byType(UpdateBanner), findsNothing);
       expect(await appCheck.isWaitingToRemind(), isTrue);
@@ -315,7 +315,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(UpdateBanner), findsOneWidget);
       expect(find.text('home'), findsOneWidget);
-      await tester.tap(find.byKey(const Key('app_check.later')));
+      await tester.tap(find.byKey(const Key('appcheck_kit.later')));
       await tester.pumpAndSettle();
       expect(find.byType(UpdateBanner), findsNothing);
     });
@@ -344,7 +344,7 @@ void main() {
       appCheck.emit(DownloadEvent(DateTime.now(), const PlayDownload(stage: DownloadStage.downloaded)));
       await tester.pump();
       await tester.pump();
-      await tester.tap(find.byKey(const Key('app_check.restart')));
+      await tester.tap(find.byKey(const Key('appcheck_kit.restart')));
       await tester.pump();
       expect(platform.installDownloadedCalls, 1);
     });

@@ -2,7 +2,7 @@ import FlutterMacOS
 import Cocoa
 import XCTest
 
-@testable import app_check
+@testable import appcheck_kit
 
 class RunnerTests: XCTestCase {
   func testSchemeNormalisation() {

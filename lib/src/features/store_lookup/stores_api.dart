@@ -2,7 +2,7 @@ import 'package:meta/meta.dart';
 
 import '../../core/app_version.dart';
 import '../../core/result.dart';
-import '../../platform/app_check_platform.dart';
+import '../../platform/appcheck_kit_platform.dart';
 import '../../platform/platform_guard.dart';
 import '../app_info/app_info.dart';
 import 'store_provider.dart';
@@ -125,7 +125,7 @@ final class StoresApi {
       return AppCheckError(
         StoreUnavailableFailure(
           'No version lookup for ${target.name}'
-          '${target == StoreType.appGallery ? ' (set app_check.huawei=true, or use update rules)' : ''}',
+          '${target == StoreType.appGallery ? ' (set appcheck_kit.huawei=true, or use update rules)' : ''}',
         ),
       );
     }

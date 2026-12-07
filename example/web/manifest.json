@@ -1,11 +1,11 @@
 {
-    "name": "app_check_example",
-    "short_name": "app_check_example",
+    "name": "appcheck_kit_example",
+    "short_name": "appcheck_kit_example",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "Demonstrates how to use the app_check plugin.",
+    "description": "Demonstrates how to use the appcheck_kit plugin.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

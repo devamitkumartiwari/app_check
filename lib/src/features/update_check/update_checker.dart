@@ -9,7 +9,7 @@ import '../../core/logger.dart';
 import '../../core/result.dart';
 import '../../core/single_flight.dart';
 import '../../core/ttl_cache.dart';
-import '../../platform/app_check_platform.dart';
+import '../../platform/appcheck_kit_platform.dart';
 import '../../platform/platform_guard.dart';
 import '../app_gallery/app_gallery_channel.dart';
 import '../app_info/app_info.dart';

@@ -3,7 +3,7 @@
 /// prompts, and checks for other installed apps.
 library;
 
-export 'src/app_check.dart';
+export 'src/appcheck_kit.dart';
 export 'src/core/app_platform.dart';
 export 'src/core/app_version.dart';
 export 'src/core/clock.dart';
@@ -42,6 +42,6 @@ export 'src/features/ui/update_watcher.dart';
 export 'src/features/ui/prompt_texts.dart';
 export 'src/features/ui/prompt_theme.dart';
 export 'src/features/ui/update_prompt.dart';
-export 'src/platform/app_check_platform.dart' show AppCheckPlatform;
-export 'src/platform/desktop/app_check_desktop.dart' show AppCheckDesktop;
+export 'src/platform/appcheck_kit_platform.dart' show AppCheckPlatform;
+export 'src/platform/desktop/appcheck_kit_desktop.dart' show AppCheckDesktop;
 export 'src/platform/platform_guard.dart' show NativeErrorCodes, guardPlatform, mapPlatformException;

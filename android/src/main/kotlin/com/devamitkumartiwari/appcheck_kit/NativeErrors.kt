@@ -1,6 +1,6 @@
-package com.devamitkumartiwari.app_check
+package com.devamitkumartiwari.appcheck_kit
 
-import com.devamitkumartiwari.app_check.generated.FlutterError
+import com.devamitkumartiwari.appcheck_kit.generated.FlutterError
 
 /** Error codes shared with Dart (`NativeErrorCodes` in platform_guard.dart). Keep in sync. */
 internal object NativeErrors {

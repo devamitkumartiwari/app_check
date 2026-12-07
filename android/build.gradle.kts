@@ -1,4 +1,4 @@
-group = "com.devamitkumartiwari.app_check"
+group = "com.devamitkumartiwari.appcheck_kit"
 version = "1.0-SNAPSHOT"
 
 buildscript {
@@ -14,9 +14,9 @@ buildscript {
     }
 }
 
-// Huawei AppGallery support is opt-in: add `app_check.huawei=true` to the app's
+// Huawei AppGallery support is opt-in: add `appcheck_kit.huawei=true` to the app's
 // android/gradle.properties. Only then are the HMS SDK and Huawei's Maven repository used.
-val huaweiEnabled = (rootProject.findProperty("app_check.huawei") as String?)?.trim()?.toBoolean() == true
+val huaweiEnabled = (rootProject.findProperty("appcheck_kit.huawei") as String?)?.trim()?.toBoolean() == true
 
 allprojects {
     repositories {
@@ -40,7 +40,7 @@ plugins {
 }
 
 android {
-    namespace = "com.devamitkumartiwari.app_check"
+    namespace = "com.devamitkumartiwari.appcheck_kit"
 
     compileSdk = 36
 

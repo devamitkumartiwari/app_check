@@ -1,4 +1,4 @@
-package com.devamitkumartiwari.app_check
+package com.devamitkumartiwari.appcheck_kit
 
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -12,9 +12,9 @@ import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
 import android.net.Uri
 import android.os.Build
-import com.devamitkumartiwari.app_check.generated.InstallOriginMsg
-import com.devamitkumartiwari.app_check.generated.DeviceAppMsg
-import com.devamitkumartiwari.app_check.generated.AppInfoMsg
+import com.devamitkumartiwari.appcheck_kit.generated.InstallOriginMsg
+import com.devamitkumartiwari.appcheck_kit.generated.DeviceAppMsg
+import com.devamitkumartiwari.appcheck_kit.generated.AppInfoMsg
 import java.io.ByteArrayOutputStream
 
 /**

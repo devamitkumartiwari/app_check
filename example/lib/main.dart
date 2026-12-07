@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:app_check/app_check.dart';
+import 'package:appcheck_kit/appcheck_kit.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -271,7 +271,7 @@ class _Hero extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'app_check',
+                      'appcheck_kit',
                       style: text.titleLarge?.copyWith(color: Colors.white, fontWeight: FontWeight.w800),
                     ),
                     Text(
@@ -835,7 +835,7 @@ class _UpdateCheckPageState extends State<UpdateCheckPage> {
       latestVersion: '2.0.0',
       minimumVersion: _required ? '2.0.0' : '',
       releaseNotes: '• A fresh new look\n• Faster checks\n• Bug fixes',
-      storeUrl: 'https://github.com/devamitkumartiwari/app_check',
+      storeUrl: 'https://github.com/devamitkumartiwari/appcheck_kit',
     );
     await UpdatePrompt.show(context, status: status, style: style);
   }
@@ -1406,7 +1406,7 @@ class _AppGalleryPageState extends State<AppGalleryPage> {
           contentPadding: const EdgeInsets.all(20),
           leading: const _IconBadge(icon: Icons.info_outline_rounded, color: Color(0xFFEF4444)),
           title: const Text('Off by default', style: TextStyle(fontWeight: FontWeight.w700)),
-          subtitle: const Text('Turn on with app_check.huawei=true in android/gradle.properties'),
+          subtitle: const Text('Turn on with appcheck_kit.huawei=true in android/gradle.properties'),
         ),
       ),
       _Section(

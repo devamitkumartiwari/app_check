@@ -73,7 +73,7 @@ final class SavedRequirement {
   }
 }
 
-/// What app_check remembers between launches: "remind me later", ignored versions, when a
+/// What appcheck_kit remembers between launches: "remind me later", ignored versions, when a
 /// prompt was last shown, a required update, the install id and the last seen version.
 /// Survives clock changes: impossible future timestamps are dropped instead of hiding
 /// prompts forever.

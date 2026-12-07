@@ -1,6 +1,6 @@
 import 'package:meta/meta.dart';
 
-/// Why an app_check operation did not produce a value.
+/// Why an appcheck_kit operation did not produce a value.
 ///
 /// The public API never throws: every failure is returned as one of these.
 /// Use an exhaustive `switch` to handle each case.
@@ -115,7 +115,7 @@ final class UnknownFailure extends AppCheckFailure {
   String get code => 'unknown';
 }
 
-/// The outcome of an app_check operation: either [AppCheckSuccess] or [AppCheckError].
+/// The outcome of an appcheck_kit operation: either [AppCheckSuccess] or [AppCheckError].
 @immutable
 sealed class AppCheckResult<T> {
   const AppCheckResult();

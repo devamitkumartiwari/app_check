@@ -6,7 +6,7 @@ import '../features/app_info/app_info.dart';
 import '../features/install_source/install_source.dart';
 import '../features/device_apps/device_app.dart';
 import '../features/google_play/google_play_models.dart';
-import 'app_check_platform.dart';
+import 'appcheck_kit_platform.dart';
 import 'generated/messages.g.dart';
 
 /// Android + iOS/macOS implementation backed by the generated Pigeon API.

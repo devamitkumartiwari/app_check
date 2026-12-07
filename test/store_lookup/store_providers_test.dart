@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:app_check/app_check.dart';
-import 'package:app_check/testing.dart';
+import 'package:appcheck_kit/appcheck_kit.dart';
+import 'package:appcheck_kit/testing.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -248,7 +248,7 @@ void main() {
     test('AppGallery explains how to switch Huawei support on', () async {
       final r = await appCheck.stores.latestRelease(store: StoreType.appGallery);
       expect(r.failureOrNull, isA<NotInstalledFromStoreFailure>());
-      expect(r.failureOrNull!.message, contains('app_check.huawei'));
+      expect(r.failureOrNull!.message, contains('appcheck_kit.huawei'));
     });
 
     test('AppGallery only answers for the running app', () async {

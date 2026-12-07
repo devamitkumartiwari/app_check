@@ -3,7 +3,7 @@ import 'package:flutter/foundation.dart';
 import '../../core/app_platform.dart';
 import '../../core/logger.dart';
 import '../../core/result.dart';
-import '../../platform/app_check_platform.dart';
+import '../../platform/appcheck_kit_platform.dart';
 import '../../platform/platform_guard.dart';
 import '../store_lookup/store_type.dart';
 import '../store_lookup/store_urls.dart';

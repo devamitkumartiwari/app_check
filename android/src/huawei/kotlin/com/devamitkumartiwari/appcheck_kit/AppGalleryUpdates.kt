@@ -1,9 +1,9 @@
-package com.devamitkumartiwari.app_check
+package com.devamitkumartiwari.appcheck_kit
 
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import com.devamitkumartiwari.app_check.generated.AppGalleryUpdateMsg
+import com.devamitkumartiwari.appcheck_kit.generated.AppGalleryUpdateMsg
 import com.huawei.hms.api.ConnectionResult
 import com.huawei.hms.api.HuaweiApiAvailability
 import com.huawei.hms.jos.AppParams
@@ -19,7 +19,7 @@ import kotlin.coroutines.resume
 /**
  * Huawei AppGallery updates through HMS Core (`com.huawei.hms:appservice`).
  *
- * Compiled only when the app sets `app_check.huawei=true` in `android/gradle.properties`;
+ * Compiled only when the app sets `appcheck_kit.huawei=true` in `android/gradle.properties`;
  * otherwise the stub in `src/nohuawei` is used and no HMS SDK is bundled.
  */
 internal class AppGalleryUpdates(private val context: Context) {

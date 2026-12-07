@@ -4,7 +4,7 @@ import '../features/update_check/update_status.dart';
 import '../features/google_play/google_play_models.dart';
 import 'result.dart';
 
-/// Everything app_check does, as a stream for analytics or logging.
+/// Everything appcheck_kit does, as a stream for analytics or logging.
 /// Contains no PII; forward it to any analytics SDK.
 @immutable
 sealed class AppCheckEvent {

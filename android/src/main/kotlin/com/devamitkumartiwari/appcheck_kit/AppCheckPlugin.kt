@@ -1,4 +1,4 @@
-package com.devamitkumartiwari.app_check
+package com.devamitkumartiwari.appcheck_kit
 
 import android.app.Activity
 import android.app.Application
@@ -6,17 +6,17 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.os.Bundle
-import com.devamitkumartiwari.app_check.generated.AppCheckHostApi
-import com.devamitkumartiwari.app_check.generated.AppGalleryUpdateMsg
-import com.devamitkumartiwari.app_check.generated.AppInfoMsg
-import com.devamitkumartiwari.app_check.generated.InstallOriginMsg
-import com.devamitkumartiwari.app_check.generated.DeviceAppMsg
-import com.devamitkumartiwari.app_check.generated.PigeonEventSink
-import com.devamitkumartiwari.app_check.generated.PlayDownloadMsg
-import com.devamitkumartiwari.app_check.generated.PlayDownloadsStreamHandler
-import com.devamitkumartiwari.app_check.generated.PlayFlowResultMsg
-import com.devamitkumartiwari.app_check.generated.PlaySimulationMsg
-import com.devamitkumartiwari.app_check.generated.PlayUpdateMsg
+import com.devamitkumartiwari.appcheck_kit.generated.AppCheckHostApi
+import com.devamitkumartiwari.appcheck_kit.generated.AppGalleryUpdateMsg
+import com.devamitkumartiwari.appcheck_kit.generated.AppInfoMsg
+import com.devamitkumartiwari.appcheck_kit.generated.InstallOriginMsg
+import com.devamitkumartiwari.appcheck_kit.generated.DeviceAppMsg
+import com.devamitkumartiwari.appcheck_kit.generated.PigeonEventSink
+import com.devamitkumartiwari.appcheck_kit.generated.PlayDownloadMsg
+import com.devamitkumartiwari.appcheck_kit.generated.PlayDownloadsStreamHandler
+import com.devamitkumartiwari.appcheck_kit.generated.PlayFlowResultMsg
+import com.devamitkumartiwari.appcheck_kit.generated.PlaySimulationMsg
+import com.devamitkumartiwari.appcheck_kit.generated.PlayUpdateMsg
 import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.embedding.engine.plugins.activity.ActivityAware
 import io.flutter.embedding.engine.plugins.activity.ActivityPluginBinding
@@ -24,7 +24,7 @@ import io.flutter.plugin.common.PluginRegistry
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** app_check Android entry point. Work is delegated to [DeviceAppsReader], [GooglePlayUpdates] and [AppGalleryUpdates]. */
+/** appcheck_kit Android entry point. Work is delegated to [DeviceAppsReader], [GooglePlayUpdates] and [AppGalleryUpdates]. */
 class AppCheckPlugin : FlutterPlugin, ActivityAware, AppCheckHostApi, PluginRegistry.ActivityResultListener {
     private lateinit var context: Context
     private lateinit var reader: DeviceAppsReader

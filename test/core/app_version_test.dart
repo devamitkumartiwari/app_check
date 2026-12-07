@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:app_check/app_check.dart';
+import 'package:appcheck_kit/appcheck_kit.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

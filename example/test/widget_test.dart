@@ -1,6 +1,6 @@
-import 'package:app_check/app_check.dart';
-import 'package:app_check/testing.dart';
-import 'package:app_check_example/main.dart';
+import 'package:appcheck_kit/appcheck_kit.dart';
+import 'package:appcheck_kit/testing.dart';
+import 'package:appcheck_kit_example/main.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 

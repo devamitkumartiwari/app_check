@@ -1,7 +1,7 @@
-package com.devamitkumartiwari.app_check
+package com.devamitkumartiwari.appcheck_kit
 
 import android.content.pm.ApplicationInfo
-import com.devamitkumartiwari.app_check.generated.FlutterError
+import com.devamitkumartiwari.appcheck_kit.generated.FlutterError
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

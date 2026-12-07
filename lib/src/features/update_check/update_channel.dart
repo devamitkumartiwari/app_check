@@ -8,7 +8,7 @@ import '../../core/app_platform.dart';
 import '../../core/app_version.dart';
 import '../../core/http_fetch.dart';
 import '../../core/result.dart';
-import '../../platform/app_check_platform.dart';
+import '../../platform/appcheck_kit_platform.dart';
 import '../../platform/platform_guard.dart';
 import '../app_info/app_info.dart';
 import '../install_source/install_source.dart';

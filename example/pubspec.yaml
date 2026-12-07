@@ -1,5 +1,5 @@
-name: app_check_example
-description: "Demonstrates every feature of the app_check plugin."
+name: appcheck_kit_example
+description: "Demonstrates every feature of the appcheck_kit plugin."
 publish_to: 'none'
 
 environment:
@@ -9,7 +9,7 @@ dependencies:
   flutter:
     sdk: flutter
   material_ui: ^1.12.0
-  app_check:
+  appcheck_kit:
     path: ../
 
 dev_dependencies:

@@ -33,7 +33,7 @@ final class InMemoryKeyValueStore implements KeyValueStore {
 /// If the platform store throws (e.g. missing plugin in a unit test), the value is
 /// kept in memory for the life of the process so callers never see an exception.
 final class SharedPreferencesKeyValueStore implements KeyValueStore {
-  SharedPreferencesKeyValueStore({this.prefix = 'app_check.'});
+  SharedPreferencesKeyValueStore({this.prefix = 'appcheck_kit.'});
 
   final String prefix;
   final InMemoryKeyValueStore _fallback = InMemoryKeyValueStore();

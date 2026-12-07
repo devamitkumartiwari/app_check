@@ -1,6 +1,6 @@
-# app_check_example
+# appcheck_kit_example
 
-Demonstrates how to use the app_check plugin.
+Demonstrates how to use the appcheck_kit plugin.
 
 ## Getting Started
 

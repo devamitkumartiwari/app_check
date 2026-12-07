@@ -1,6 +1,6 @@
 import '../../core/app_platform.dart';
 import '../../core/result.dart';
-import '../../platform/app_check_platform.dart';
+import '../../platform/appcheck_kit_platform.dart';
 import '../../platform/platform_guard.dart';
 import 'app_gallery_models.dart';
 
@@ -10,7 +10,7 @@ import 'app_gallery_models.dart';
 /// `android/gradle.properties`:
 ///
 /// ```properties
-/// app_check.huawei=true
+/// appcheck_kit.huawei=true
 /// ```
 ///
 /// While it is off, [isAvailable] is false and the other calls return a failure.
@@ -34,7 +34,7 @@ final class AppGalleryApi {
     }
     if (!await isAvailable()) {
       return const AppCheckError(
-        NotInstalledFromStoreFailure('AppGallery is not available (HMS Core missing, or app_check.huawei is off)'),
+        NotInstalledFromStoreFailure('AppGallery is not available (HMS Core missing, or appcheck_kit.huawei is off)'),
       );
     }
     final r = await guardPlatform('appGalleryCheckForUpdate', p.appGalleryCheckForUpdate);
