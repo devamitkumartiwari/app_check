@@ -29,76 +29,36 @@ Package Manager.
 
 ## Permissions
 
-app_check declares **no permissions** itself, so your app ships only the ones it needs. Add a line
-below only if you use that feature. None of them shows a prompt to the user.
+app_check declares no permissions. Add only those for the features you use; none prompts the user.
 
-| If you use… | Android | iOS | macOS |
+| Feature | Android | iOS | macOS |
 |---|---|---|---|
-| Update checks, prompts, rules, store versions | `INTERNET` | — | `network.client` |
-| Google Play updates | `INTERNET` | | |
-| Huawei AppGallery updates | `INTERNET` + Gradle flag | | |
-| Is it installed? / Open it | `<queries>` (Android 11+) | `LSApplicationQueriesSchemes` | — |
-| Open its store page | — | — | — |
-| List apps | `QUERY_ALL_PACKAGES` (optional) | | |
-| App info, install origin, previous version, remind later | — | — | — |
-| Update rules over plain `http://` | — | ATS exception | ATS exception |
+| Anything online: update checks, rules, store versions, Play / AppGallery updates | `INTERNET` | — | `network.client` |
+| `isInstalled`, `findApp`, `openApp` | `<queries>` (11+) | `LSApplicationQueriesSchemes` | — |
+| `listApps` of every app (optional) | `QUERY_ALL_PACKAGES` | | |
+| Rules on plain `http://` | — | ATS exception | ATS exception |
 
-**Internet (Android).** Anything that talks to the network: update rules, store versions, Google
-Play and AppGallery updates. Flutter adds this permission to debug builds only, so without it your
-release build can't check and fails quietly (a failed check never blocks the user).
+Everything else (prompts, store pages, app info, install origin) needs nothing.
 
 ```xml
-<!-- android/app/src/main/AndroidManifest.xml, inside <manifest> -->
+<!-- Android: android/app/src/main/AndroidManifest.xml. Flutter adds INTERNET to debug builds only. -->
 <uses-permission android:name="android.permission.INTERNET"/>
-```
-
-**Network client (macOS).** The same network features, in a sandboxed macOS app. Add to both
-`macos/Runner/DebugProfile.entitlements` and `macos/Runner/Release.entitlements`:
-
-```xml
-<key>com.apple.security.network.client</key>
-<true/>
-```
-
-**Package visibility (Android 11+).** For `isInstalled`, `areInstalled`, `findApp` and `openApp`.
-List every package you check; any package not listed is reported as not installed.
-
-```xml
-<!-- android/app/src/main/AndroidManifest.xml, inside <manifest> -->
 <queries>
-  <package android:name="com.whatsapp"/>
-  <package android:name="org.telegram.messenger"/>
+  <package android:name="com.whatsapp"/> <!-- each package you check -->
 </queries>
-```
 
-**URL schemes (iOS).** For `isInstalled('whatsapp://')` and opening another app by its scheme. List
-each scheme without `://`, at most 50. Any scheme not listed is reported as not installed.
-
-```xml
-<!-- ios/Runner/Info.plist -->
+<!-- iOS: ios/Runner/Info.plist. Each scheme you check, without "://", at most 50. -->
 <key>LSApplicationQueriesSchemes</key>
-<array>
-  <string>whatsapp</string>
-  <string>tg</string>
-</array>
+<array><string>whatsapp</string></array>
+
+<!-- macOS: DebugProfile.entitlements and Release.entitlements -->
+<key>com.apple.security.network.client</key><true/>
 ```
 
-**All apps (Android, optional).** `listApps()` returns only the apps visible to yours: those in
-`<queries>`, plus a few system ones. To see every app, add `QUERY_ALL_PACKAGES`, but only if your
-app qualifies under the
-[Google Play policy](https://support.google.com/googleplay/android-developer/answer/10158779);
-otherwise Play rejects the release.
-
-```xml
-<uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"/>
-```
-
-**Huawei AppGallery.** This needs a build flag, not a permission: add `app_check.huawei=true` to
-`android/gradle.properties`. The Huawei SDK may merge permissions of its own into your app, so check
-your merged manifest before publishing.
-
-**Plain `http://` rules (iOS / macOS).** HTTPS needs nothing. A rules URL on plain HTTP needs an App
-Transport Security exception for that domain in `Info.plist`.
+Unlisted packages or schemes report as not installed. Add `QUERY_ALL_PACKAGES` only if your app
+qualifies under the
+[Play policy](https://support.google.com/googleplay/android-developer/answer/10158779). Huawei
+AppGallery also needs `app_check.huawei=true` in `android/gradle.properties`.
 
 ## Quick start
 
